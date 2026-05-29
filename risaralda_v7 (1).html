@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Territorio y Memoria — Personas Desaparecidas en Risaralda</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,300;0,700;1,300&family=Merriweather:wght@400;700&display=swap');
+:root{
+  --bg:#313131;--s1:#313131;--s2:#0A0A0A;--s3:#6B6672;
+  --brd:#6B6672;--brd2:#969193;
+  --gold:#988678;--gold2:#969193;
+  --teal:#969193;--red:#988678;--amber:#687D31;--green:#4D97C0;
+  --text:#f1efed;--t2:#c7c0bc;--t3:#ded9d6;
+  --font-title:'HK Grotesk','Hanken Grotesk','Arial',sans-serif;
+  --font-body:'Merriweather',Georgia,serif;
+  --font-caption:'HK Grotesk','Hanken Grotesk','Arial',sans-serif;
+  --sh:0 16px 48px rgba(0,0,0,.75);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:var(--font-body);background:var(--bg);color:var(--text);height:100vh;overflow:hidden;}
+
+/* INTRO */
+#intro{position:fixed;inset:0;z-index:3000;
+  background:radial-gradient(ellipse at 35% 45%,#313131,#0A0A0A);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:2.5rem;transition:opacity .9s;}
+#intro.out{opacity:0;pointer-events:none;}
+.i-eye{font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin-bottom:1.3rem;}
+.i-h1{font-size:clamp(2.2rem,5vw,3.8rem);font-weight:700;text-align:center;line-height:1.1;max-width:700px;}
+.i-h1 em{color:var(--gold);font-style:italic;}
+.i-rule{width:70px;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent);margin:1.4rem 0;}
+.i-lead{font-size:.95rem;color:var(--t2);text-align:center;max-width:500px;line-height:1.75;}
+.i-disc{margin-top:1.2rem;border:1px solid rgba(152,134,120,.26);border-left:3px solid var(--gold);
+  background:rgba(152,134,120,.08);padding:.75rem 1.1rem;font-size:.75rem;color:var(--t2);
+  max-width:500px;line-height:1.65;}
+.i-disc strong{color:var(--gold);}
+.i-stats{display:flex;gap:2rem;margin-top:1.4rem;flex-wrap:wrap;justify-content:center;}
+.ist{text-align:center;}
+.ist-n{font-size:1.9rem;font-weight:700;color:var(--gold);line-height:1;}
+.ist-l{font-size:.63rem;color:var(--t2);margin-top:.12rem;line-height:1.3;}
+.btn-go{margin-top:1.7rem;padding:.72rem 2.2rem;background:transparent;border:1px solid var(--gold);
+  color:var(--gold);font-family:var(--font-title);font-size:.88rem;letter-spacing:.12em;
+  text-transform:uppercase;cursor:pointer;transition:all .3s;}
+.btn-go:hover{background:var(--gold);color:var(--bg);}
+
+/* APP */
+#app{display:none;height:100vh;flex-direction:column;}
+#app.on{display:flex;}
+.pbar{position:fixed;top:0;left:0;height:2px;z-index:9999;
+  background:linear-gradient(90deg,var(--gold),var(--teal));transition:width .4s;}
+
+/* HEADER */
+header{background:var(--s1);border-bottom:1px solid var(--brd);
+  padding:0 1.3rem;height:50px;display:flex;align-items:center;
+  justify-content:space-between;flex-shrink:0;gap:1rem;}
+.hlogo{font-size:1.05rem;font-weight:700;}
+.hlogo span{color:var(--gold);}
+.hsub{font-size:.61rem;color:var(--t2);letter-spacing:.04em;margin-left:.4rem;}
+.nav{display:flex;gap:.22rem;}
+.ntab{padding:.3rem .8rem;background:transparent;border:1px solid transparent;
+  color:var(--t2);font-family:var(--font-title);font-size:.76rem;cursor:pointer;transition:all .2s;}
+.ntab.on,.ntab:hover{border-color:var(--gold);color:var(--gold);background:rgba(152,134,120,.12);}
+
+/* BODY */
+.body{flex:1;display:flex;min-height:0;overflow:hidden;}
+
+/* SIDEBAR */
+.sb{width:248px;flex-shrink:0;background:var(--s1);border-right:1px solid var(--brd);
+  overflow-y:auto;padding:.85rem;display:flex;flex-direction:column;gap:.85rem;}
+.sb-hd{font-size:.57rem;text-transform:uppercase;letter-spacing:.14em;color:var(--gold);
+  opacity:.75;border-bottom:1px solid var(--brd);padding-bottom:.28rem;margin-bottom:.35rem;}
+.flbl{font-size:.66rem;color:var(--t2);margin-bottom:.16rem;}
+.fg{margin-bottom:.35rem;}
+select{background:var(--s2);border:1px solid var(--brd);color:var(--text);
+  font-family:var(--font-caption);font-size:.76rem;padding:.3rem .45rem;width:100%;appearance:none;cursor:pointer;}
+select:focus{outline:1px solid var(--gold);}
+.kpig{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;}
+.kpi{background:var(--s2);border:1px solid var(--brd);padding:.42rem .52rem;}
+.kpi-n{font-size:1.4rem;font-weight:700;color:var(--gold);line-height:1;}
+.kpi-d{font-size:.58rem;color:var(--t2);margin-top:.1rem;line-height:1.3;}
+.leg-it{display:flex;align-items:center;gap:.4rem;margin-bottom:.22rem;font-size:.68rem;color:var(--t3);}
+.ldot{width:9px;height:9px;border-radius:50%;flex-shrink:0;}
+.note{background:rgba(152,134,120,.09);border:1px solid rgba(152,134,120,.24);
+  border-left:2px solid var(--gold);padding:.55rem .7rem;font-size:.68rem;color:var(--t2);line-height:1.6;}
+.note strong{color:var(--gold);}
+
+/* MAPA */
+.map-area{flex:1;position:relative;overflow:hidden;background:var(--bg);
+  display:flex;align-items:center;justify-content:center;}
+.map-bar{position:absolute;top:0;left:0;right:0;z-index:10;
+  background:rgba(49,49,49,.93);backdrop-filter:blur(4px);
+  border-bottom:1px solid var(--brd);padding:.44rem .85rem;
+  display:flex;align-items:center;gap:.55rem;font-size:.72rem;color:var(--t2);}
+.map-bar strong{color:var(--t3);}
+
+/* Contenedor mapa */
+#map-img-container{
+  position:absolute;
+  top:40px;left:0;right:0;bottom:0;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 54% 46%,#313131 0%,#242525 58%,#1a1c1c 100%);
+}
+#map-rel{
+  position:relative;
+  /* tamaño se ajusta por JS */
+}
+#map-bg{
+  display:block;
+  width:100%;height:100%;
+  user-select:none;pointer-events:none;
+}
+#pins-layer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+}
+
+/* PIN */
+.pin{
+  position:absolute;
+  transform:translate(-50%,-50%);
+  cursor:pointer;pointer-events:all;
+  display:block;
+  transition:transform .15s;
+  z-index:20;
+  --label-x:-50%;
+  --label-y:14px;
+  --stem-x:0px;
+  --stem-y:0px;
+  --stem-rot:0deg;
+  --stem-len:0px;
+}
+.pin:hover{transform:translate(-50%,-50%) scale(1.25);z-index:30;}
+.pin.faded{opacity:.18;pointer-events:none;}
+.pin.sel .pin-dot{outline:3px solid rgba(255,255,255,.7);outline-offset:2px;}
+
+.pin-dot{
+  border-radius:50%;
+  border:2px solid rgba(255,255,255,.7);
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-family:var(--font-title);color:#fff;
+  box-shadow:0 3px 10px rgba(0,0,0,.45);
+  position:relative;
+  transition:all .15s;
+}
+/* Pulso */
+.pin-dot::after{
+  content:'';position:absolute;inset:-3px;border-radius:50%;
+  animation:pulse-pin 2.8s ease-out infinite;
+  border:2px solid currentColor;opacity:0;
+}
+@keyframes pulse-pin{
+  0%{transform:scale(.8);opacity:.7;}
+  70%{transform:scale(2.1);opacity:0;}
+  100%{opacity:0;}
+}
+.pin-h .pin-dot{background:var(--red);color:var(--red);font-size:10px;}
+.pin-m .pin-dot{background:var(--amber);color:var(--amber);font-size:9.5px;}
+.pin-l .pin-dot{background:var(--green);color:var(--green);font-size:9px;}
+.pin-h .pin-dot span,.pin-m .pin-dot span,.pin-l .pin-dot span{color:#fff;position:relative;z-index:1;}
+
+.pin::before{
+  content:'';
+  position:absolute;
+  left:50%;
+  top:50%;
+  width:var(--stem-len);
+  height:1px;
+  background:rgba(49,49,49,.45);
+  transform:rotate(var(--stem-rot));
+  transform-origin:left center;
+  pointer-events:none;
+}
+.pin-name{
+  position:absolute;left:50%;top:50%;
+  transform:translate(var(--label-x),var(--label-y));
+  font-size:8px;font-weight:700;font-family:var(--font-caption);
+  color:#0d1a28;text-align:center;
+  background:rgba(255,255,255,.9);padding:1px 4px;
+  pointer-events:none;line-height:1.3;
+  min-width:max-content;max-width:68px;white-space:normal;
+  box-shadow:0 1px 4px rgba(0,0,0,.2);
+}
+.pin-dot{opacity:1;}
+.pin-name,.pin::before{opacity:0;}
+.pin:hover .pin-name,.pin.sel .pin-name{opacity:1;}
+
+/* POPUP */
+#popup{
+  position:absolute;z-index:200;top:40px;right:0;bottom:0;width:min(420px,38vw);min-width:340px;
+  background:var(--s1);border:1px solid var(--brd);border-top:2.5px solid var(--gold);
+  border-right:none;border-bottom:none;
+  box-shadow:var(--sh);display:flex;flex-direction:column;
+  overflow:hidden;opacity:0;pointer-events:none;
+  transform:translateX(100%);transition:transform .26s ease,opacity .2s ease;
+}
+@keyframes pop-in{from{opacity:0;transform:scale(.95) translateY(5px);}to{opacity:1;transform:none;}}
+#popup.on{opacity:1;pointer-events:auto;transform:translateX(0);}
+.ph{padding:.78rem .92rem .68rem;background:var(--s2);border-bottom:1px solid var(--brd);
+  display:flex;justify-content:space-between;align-items:flex-start;}
+.ph-name{font-size:1.12rem;font-weight:700;color:var(--text);}
+.ph-sub{font-size:.63rem;color:var(--t2);margin-top:.1rem;}
+.pbadge{font-size:.56rem;padding:.11rem .38rem;font-weight:700;letter-spacing:.07em;
+  text-transform:uppercase;flex-shrink:0;margin-top:.08rem;}
+.pb-h{background:rgba(152,134,120,.18);color:var(--red);border:1px solid var(--red);}
+.pb-m{background:rgba(104,125,49,.18);color:var(--amber);border:1px solid var(--amber);}
+.pb-l{background:rgba(77,151,192,.18);color:var(--green);border:1px solid var(--green);}
+.xbtn{background:none;border:none;color:var(--t2);font-size:.98rem;cursor:pointer;line-height:1;
+  transition:color .2s;flex-shrink:0;}
+.xbtn:hover{color:var(--text);}
+.pb{padding:.78rem .92rem;overflow-y:auto;flex:1;}
+.pop-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:.26rem;margin-bottom:.72rem;}
+.pk{background:var(--s2);padding:.36rem .25rem;text-align:center;border-bottom:2px solid var(--brd2);}
+.pk.a{border-bottom-color:var(--red);}.pk.b{border-bottom-color:var(--teal);}
+.pk.c{border-bottom-color:var(--green);}.pk.d{border-bottom-color:var(--amber);}
+.pk-n{font-size:1.08rem;font-weight:700;color:var(--gold);line-height:1;}
+.pk-l{font-size:.54rem;color:var(--t2);margin-top:.07rem;line-height:1.2;}
+.meta-grid{display:grid;grid-template-columns:1fr 1fr;gap:.32rem;margin-bottom:.72rem;}
+.meta-it{background:rgba(10,10,10,.45);border:1px solid var(--brd);padding:.42rem .5rem;}
+.meta-l{font-size:.52rem;text-transform:uppercase;letter-spacing:.1em;color:var(--t2);margin-bottom:.12rem;}
+.meta-v{font-size:.74rem;color:var(--text);line-height:1.35;}
+.ps{margin-bottom:.68rem;}
+.ps-t{font-size:.56rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);margin-bottom:.32rem;}
+.ps p{font-size:.74rem;color:var(--t3);line-height:1.6;}
+.st-wrap{overflow-x:auto;margin-top:.28rem;}
+.st{width:100%;border-collapse:collapse;font-size:.67rem;}
+.st th{background:var(--s3);color:var(--text);padding:.28rem .38rem;text-align:center;
+  border:1px solid var(--brd2);font-size:.58rem;text-transform:uppercase;}
+.st td{padding:.26rem .38rem;border:1px solid var(--brd);color:var(--t3);}
+.st td:first-child{font-size:.67rem;color:var(--text);}
+.st .tot td{background:var(--s2);font-weight:700;color:var(--text);}
+.num{text-align:right;font-variant-numeric:tabular-nums;}
+.nc{color:var(--teal);}.nm{color:var(--t3);}.ng{color:var(--gold);font-weight:700;}.nr{color:var(--red);}
+.src{font-size:.57rem;color:var(--t2);margin-top:.26rem;font-style:italic;text-align:right;}
+.ebox{background:rgba(152,134,120,.09);border:1px solid rgba(152,134,120,.24);
+  padding:.52rem .65rem;font-size:.65rem;color:var(--t2);line-height:1.55;}
+.ebox strong{color:var(--gold);}
+
+/* SECCIONES */
+.sec-pg{display:none;flex:1;overflow-y:auto;padding:1.5rem 1.7rem;}
+.sec-pg.on{display:block;}
+.pg-t{font-size:1.7rem;font-weight:700;color:var(--text);margin-bottom:.32rem;}
+.pg-s{font-size:.82rem;color:var(--t2);line-height:1.7;margin-bottom:1.5rem;max-width:620px;}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(225px,1fr));gap:.75rem;margin-bottom:1.1rem;}
+.card{background:var(--s1);border:1px solid var(--brd);padding:.95rem;transition:border-color .2s;}
+.card:hover{border-color:var(--teal);}
+.c-ey{font-size:.56rem;text-transform:uppercase;letter-spacing:.12em;color:var(--teal);margin-bottom:.28rem;}
+.card h3{font-size:.92rem;color:var(--gold);margin-bottom:.32rem;}
+.card p{font-size:.73rem;color:var(--t3);line-height:1.58;}
+.cbox{background:var(--s1);border:1px solid var(--brd);padding:.95rem;margin-bottom:.85rem;}
+.ct{font-size:.57rem;text-transform:uppercase;letter-spacing:.12em;color:var(--t2);margin-bottom:.7rem;}
+.brow{display:flex;align-items:center;gap:.38rem;margin-bottom:.36rem;}
+.blbl{font-size:.66rem;color:var(--t3);flex-shrink:0;text-align:right;}
+.btrk{flex:1;background:var(--s2);height:16px;overflow:hidden;}
+.bfill{height:100%;display:flex;align-items:center;padding-left:5px;transition:width .8s ease;}
+.bfill span{font-size:.61rem;color:rgba(255,255,255,.65);}
+.rc{background:var(--s1);border:1px solid var(--brd);padding:1.1rem;margin-bottom:.82rem;}
+.rc h3{font-size:.96rem;color:var(--gold);margin-bottom:.5rem;padding-bottom:.38rem;border-bottom:1px solid var(--brd);}
+.rc p,.rc li{font-size:.77rem;color:var(--t3);line-height:1.66;}
+.rc ul{padding-left:.95rem;margin-top:.26rem;}
+.rc li{margin-bottom:.2rem;}
+.rc strong{color:var(--text);}
+.rfx{background:linear-gradient(135deg,rgba(152,134,120,.1),rgba(107,102,114,.08));
+  border:1px solid rgba(152,134,120,.26);padding:1.7rem;text-align:center;margin-top:1.4rem;}
+.rfx p{font-style:italic;font-size:1rem;color:var(--t3);line-height:1.8;max-width:540px;margin:0 auto;}
+.rfx cite{display:block;font-size:.67rem;color:var(--t2);margin-top:.58rem;font-style:normal;}
+
+.i-h1,.hlogo,.pg-t,.card h3,.rc h3,.ph-name,.ist-n,.kpi-n,.pk-n,
+.btn-go,.ntab,.sb-hd,.pbadge,.ps-t,.c-ey,.ct,.st th{
+  font-family:var(--font-title);
+  font-weight:700;
+}
+.i-eye,.hsub,.flbl,select,.leg-it,.map-bar,.pin-dot,.pin-name,.ph-sub,
+.kpi-d,.pk-l,.blbl,.bfill span,.st,.src,.ta,.rfx cite{
+  font-family:var(--font-caption);
+}
+.i-lead,.i-disc,.note,.ps p,.card p,.rc p,.rc li,.ebox,.pg-s{
+  font-family:var(--font-body);
+}
+.src,.rfx cite{
+  font-style:italic;
+  font-weight:300;
+}
+
+::-webkit-scrollbar{width:4px;}
+::-webkit-scrollbar-track{background:var(--s1);}
+::-webkit-scrollbar-thumb{background:var(--brd2);}
+::-webkit-scrollbar-thumb:hover{background:var(--gold);}
+
+@media(max-width:680px){
+  .body{flex-direction:column;}
+  .sb{width:100%;max-height:175px;border-right:none;border-bottom:1px solid var(--brd);}
+  #popup{position:fixed;bottom:0;left:0;right:0;top:auto;width:100%;min-width:0;max-height:72vh;
+    transform:translateY(100%);border-right:1px solid var(--brd);}
+  #popup.on{transform:translateY(0);}
+  .sec-pg{padding:.9rem;}
+}
+</style>
+</head>
+<body>
+<div class="pbar" id="pbar" style="width:0%"></div>
+
+<!-- INTRO -->
+<div id="intro">
+  <div class="i-eye">Simulador Educativo · Colombia · Derechos Humanos</div>
+  <h1 class="i-h1">Territorio y <em>Memoria</em></h1>
+  <div class="i-rule"></div>
+  <p class="i-lead">Exploración interactiva sobre la problemática de personas desaparecidas en el departamento de <strong>Risaralda</strong>. Todos los datos son reales, fuente SIRDEC — Medicina Legal.</p>
+  <div class="i-disc"><strong>Fuente:</strong> SIRDEC — Instituto Nacional de Medicina Legal y Ciencias Forenses. Corte: mayo 2026.</div>
+  <div class="i-stats">
+    <div class="ist"><div class="ist-n">982</div><div class="ist-l">Casos registrados<br>en Risaralda</div></div>
+    <div class="ist"><div class="ist-n">846</div><div class="ist-l">Personas aún<br>desaparecidas</div></div>
+    <div class="ist"><div class="ist-n">14</div><div class="ist-l">Municipios<br>afectados</div></div>
+    <div class="ist"><div class="ist-n">86%</div><div class="ist-l">Desaparición<br>presuntamente forzada</div></div>
+  </div>
+  <button class="btn-go" id="btn-start">Iniciar Exploración</button>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <header>
+    <div>
+      <span class="hlogo">Territorio <span>&amp;</span> Memoria</span>
+      <span class="hsub">· Personas Desaparecidas en Risaralda · Datos SIRDEC 2026</span>
+    </div>
+    <nav class="nav">
+      <button class="ntab on" data-sec="map">🗺 Mapa</button>
+      <button class="ntab" data-sec="stats">📊 Estadísticas</button>
+      <button class="ntab" data-sec="entities">🏛 Instituciones</button>
+      <button class="ntab" data-sec="report">📋 Reporte</button>
+    </nav>
+  </header>
+
+  <div class="body">
+    <aside class="sb">
+      <div>
+        <div class="sb-hd">Filtros</div>
+        <div class="fg"><div class="flbl">Municipio</div>
+          <select id="f-muni">
+            <option value="">Todos</option>
+            <option>Pereira</option><option>Dosquebradas</option>
+            <option>Santa Rosa de Cabal</option><option>La Virginia</option>
+            <option>Quinchía</option><option>Guática</option><option>Mistrató</option>
+            <option>Pueblo Rico</option><option>Belén de Umbría</option>
+            <option>Apía</option><option>Santuario</option><option>Marsella</option>
+            <option>Balboa</option><option>La Celia</option>
+          </select>
+        </div>
+        <div class="fg"><div class="flbl">Nivel de casos</div>
+          <select id="f-nivel">
+            <option value="">Todos</option>
+            <option value="h">Alto (≥50)</option>
+            <option value="m">Medio (20–49)</option>
+            <option value="l">Bajo (&lt;20)</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <div class="sb-hd">Totales — SIRDEC mayo 2026</div>
+        <div class="kpig">
+          <div class="kpi"><div class="kpi-n">982</div><div class="kpi-d">Total casos registrados</div></div>
+          <div class="kpi"><div class="kpi-n">846</div><div class="kpi-d">Aún desaparecidos</div></div>
+          <div class="kpi"><div class="kpi-n">71</div><div class="kpi-d">Aparecieron vivos</div></div>
+          <div class="kpi"><div class="kpi-n">65</div><div class="kpi-d">Aparecieron muertos</div></div>
+        </div>
+      </div>
+      <div>
+        <div class="sb-hd">Leyenda</div>
+        <div class="leg-it"><div class="ldot" style="background:var(--red);box-shadow:0 0 5px var(--red)"></div>Alto (≥50 casos)</div>
+        <div class="leg-it"><div class="ldot" style="background:var(--amber);box-shadow:0 0 5px var(--amber)"></div>Medio (20–49)</div>
+        <div class="leg-it"><div class="ldot" style="background:var(--green);box-shadow:0 0 5px var(--green)"></div>Bajo (&lt;20 casos)</div>
+      </div>
+      <div>
+        <div class="sb-hd">Instrucciones</div>
+        <div class="note"><strong>Haga clic</strong> sobre el pin de cualquier municipio para ver su ficha con datos reales del SIRDEC.</div>
+      </div>
+    </aside>
+
+    <!-- MAPA -->
+    <div class="map-area" id="sec-map">
+      <div class="map-bar">
+        <strong>Departamento de Risaralda</strong> ·
+        <span id="map-info">Haga clic sobre un pin para explorar el municipio</span>
+      </div>
+      <div id="map-img-container">
+        <div id="map-rel">
+          <img id="map-bg" src="risaralda_v7_mapa_fondo.png" alt="Mapa Risaralda"/>
+          <div id="pins-layer"></div>
+        </div>
+      </div>
+      <div id="popup">
+        <div class="ph">
+          <div>
+            <div class="ph-name" id="pop-name">—</div>
+            <div class="ph-sub" id="pop-sub">—</div>
+          </div>
+          <div style="display:flex;flex-direction:column;align-items:flex-end;gap:.22rem;">
+            <button class="xbtn" onclick="closePopup()">✕</button>
+            <span class="pbadge" id="pop-badge">—</span>
+          </div>
+        </div>
+        <div class="pb" id="pop-body"></div>
+      </div>
+    </div>
+
+    <!-- ESTADÍSTICAS -->
+    <div class="sec-pg" id="sec-stats">
+      <h2 class="pg-t">Estadísticas Departamentales</h2>
+      <p class="pg-s">Datos SIRDEC — Medicina Legal, corte mayo 2026. Total departamental: <strong style="color:var(--gold)">982 casos</strong>, 846 personas aún desaparecidas.</p>
+      <div class="cbox"><div class="ct">Casos por municipio</div><div id="ch-munis"></div></div>
+      <div class="cbox"><div class="ct">Estado de los casos — total departamental</div><div id="ch-estado"></div></div>
+      <div class="cbox"><div class="ct">Tipo de desaparición — total departamental</div><div id="ch-tipos"></div></div>
+      <div class="cards">
+        <div class="card"><div class="c-ey">Género</div><h3>~85% Hombres</h3><p>Tendencia consistente en todos los municipios del departamento según el SIRDEC.</p></div>
+        <div class="card"><div class="c-ey">Tipo predominante</div><h3>86% Forzada</h3><p>La desaparición presuntamente forzada es el tipo predominante en todos los municipios.</p></div>
+        <div class="card"><div class="c-ey">Mayor cifra absoluta</div><h3>Pueblo Rico: 132</h3><p>Uno de los municipios menos poblados con el mayor número de casos del departamento.</p></div>
+        <div class="card"><div class="c-ey">Sin resolver</div><h3>86.2% Activos</h3><p>846 de 982 casos continúan sin resolverse, evidenciando una brecha institucional estructural.</p></div>
+      </div>
+    </div>
+
+    <!-- INSTITUCIONES -->
+    <div class="sec-pg" id="sec-entities">
+      <h2 class="pg-t">Instituciones y Mecanismos</h2>
+      <p class="pg-s">Marco institucional colombiano para la búsqueda, identificación y memoria de personas desaparecidas.</p>
+      <div class="cards">
+        <div class="card"><div class="c-ey">Forense · Fuente datos</div><h3>Medicina Legal — SIRDEC</h3><p>Análisis forenses para identificación. Gestiona el SIRDEC, fuente de todos los datos de este simulador (mayo 2026).</p></div>
+        <div class="card"><div class="c-ey">Acuerdo de Paz 2016</div><h3>UBPD</h3><p>Unidad de Búsqueda de Personas Desaparecidas. Acciones humanitarias en contexto de conflicto armado.</p></div>
+        <div class="card"><div class="c-ey">Mecanismo urgente</div><h3>MBU — Ley 971/2005</h3><p>Activa búsqueda inmediata al reporte. Involucra Fiscalía, Policía y Defensa Civil en las primeras horas.</p></div>
+        <div class="card"><div class="c-ey">Verdad</div><h3>Comisión de la Verdad</h3><p>Documentó violaciones de DDHH. Informe <em>Hay Futuro si Hay Verdad</em> (2022).</p></div>
+        <div class="card"><div class="c-ey">Penal</div><h3>Fiscalía General</h3><p>Investiga desaparición forzada (Art. 165 Código Penal).</p></div>
+        <div class="card"><div class="c-ey">Internacional</div><h3>CICR</h3><p>Apoya búsqueda en contextos de conflicto. Promueve el Derecho Internacional Humanitario.</p></div>
+        <div class="card"><div class="c-ey">Sociedad civil</div><h3>Organizaciones de Víctimas</h3><p>ASFADDES y colectivos locales que documentan casos y preservan la memoria.</p></div>
+        <div class="card"><div class="c-ey">Normativa</div><h3>Marco Legal</h3><p>Art. 165 C.P. · Ley 971/2005 · Ley 1418/2010 · Acuerdo de Paz 2016.</p></div>
+      </div>
+    </div>
+
+    <!-- REPORTE -->
+    <div class="sec-pg" id="sec-report">
+      <h2 class="pg-t">Reporte Educativo Final</h2>
+      <p class="pg-s">Síntesis basada en datos reales SIRDEC — Medicina Legal, corte mayo 2026.</p>
+      <div class="rc"><h3>1. Panorama general</h3>
+        <p>Risaralda registra <strong>982 personas desaparecidas</strong> en sus 14 municipios. <strong>846 (86.2%) continúan desaparecidas</strong>. El tipo predominante es la desaparición presuntamente forzada (86%), reflejo del conflicto armado histórico en el departamento.</p></div>
+      <div class="rc"><h3>2. Municipios con mayor número de casos</h3>
+        <ul>
+          <li><strong>Pereira: 329</strong> — 33.5% del total departamental.</li>
+          <li><strong>Pueblo Rico: 132</strong> — mayor cifra pese a ser uno de los menos poblados.</li>
+          <li><strong>Quinchía: 91</strong> y <strong>Mistrató: 89</strong> — alta tasa per cápita.</li>
+          <li><strong>Belén de Umbría: 53</strong> y <strong>Santuario: 63</strong> — cifras elevadas para su tamaño.</li>
+        </ul></div>
+      <div class="rc"><h3>3. Patrones territoriales</h3>
+        <ul>
+          <li><strong>Corredor occidental:</strong> Pueblo Rico, Mistrató, Quinchía — conflicto armado y rutas al Pacífico.</li>
+          <li><strong>Eje metropolitano:</strong> Pereira, Dosquebradas, La Virginia — dinámicas urbanas.</li>
+          <li><strong>Centro-norte cafetero:</strong> Santa Rosa, Marsella, Apía, Santuario, Guática.</li>
+          <li><strong>Sur:</strong> Balboa y La Celia — menor cifra absoluta, 100% casos activos.</li>
+        </ul></div>
+      <div class="rc"><h3>4. Factores estructurales</h3>
+        <ul>
+          <li>Presencia histórica de grupos armados y disputas territoriales</li>
+          <li>~85% de los desaparecidos son hombres</li>
+          <li>Débil presencia institucional en municipios rurales remotos</li>
+          <li>Economías ilegales y presunto reclutamiento ilícito</li>
+        </ul></div>
+      <div class="rfx">
+        <p>"Las 846 personas que continúan desaparecidas en Risaralda son 846 historias inconclusas, 846 familias que esperan. Los datos son reales. El compromiso con buscarlas también debe serlo."</p>
+        <cite>— Reporte educativo · Territorio y Memoria · Datos SIRDEC, mayo 2026</cite>
+      </div>
+      <div style="text-align:center;margin-top:1.4rem;">
+        <button class="btn-go" onclick="goToMap()" style="font-size:.78rem;padding:.58rem 1.5rem;">← Volver al Mapa</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const D    = {"Pereira": {"nivel": "h", "total": 329, "activos": 281, "vivos": 30, "muertos": 17, "tH": 289, "tM": 39, "fuente": "SIRDEC 2026-05-18", "desc": "Capital departamental y municipio más poblado de Risaralda. Concentra el mayor volumen absoluto de casos con 329 desaparecidos. La desaparición presuntamente forzada representa el 76.6% de los casos. Los contextos incluyen violencia periurbana, economías ilegales y violencia intrafamiliar.", "estado": [{"l": "Continúa desaparecido", "h": 251, "m": 30, "t": 281}, {"l": "Apareció vivo", "h": 22, "m": 8, "t": 30}, {"l": "Apareció muerto", "h": 16, "m": 1, "t": 17}], "tipo": [{"l": "Presuntamente forzada", "h": 222, "m": 30, "t": 252}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 2, "m": 0, "t": 2}, {"l": "Sin clasificar", "h": 65, "m": 9, "t": 74}]}, "Dosquebradas": {"nivel": "h", "total": 55, "activos": 49, "vivos": 4, "muertos": 2, "tH": 42, "tM": 13, "fuente": "SIRDEC 2026-05-18", "desc": "Municipio conurbado con Pereira. Registra 55 casos, de los cuales 49 continúan desaparecidos. La desaparición presuntamente forzada representa el 67.3% de los casos. Su condición de municipio industrial añade factores de vulnerabilidad para poblaciones migrantes y trabajadoras.", "estado": [{"l": "Continúa desaparecido", "h": 39, "m": 10, "t": 49}, {"l": "Apareció vivo", "h": 1, "m": 3, "t": 4}, {"l": "Apareció muerto", "h": 2, "m": 0, "t": 2}], "tipo": [{"l": "Presuntamente forzada", "h": 31, "m": 6, "t": 37}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 1, "t": 1}, {"l": "Sin clasificar", "h": 11, "m": 6, "t": 17}]}, "Santa Rosa de Cabal": {"nivel": "h", "total": 22, "activos": 17, "vivos": 3, "muertos": 2, "tH": 18, "tM": 4, "fuente": "SIRDEC 2026-05-18", "desc": "Municipio cafetero y turístico con 22 casos registrados, el 81.8% de tipo presuntamente forzada —la proporción más alta entre los municipios del departamento—. La economía cafetera ha atraído flujos migratorios que incrementan la vulnerabilidad.", "estado": [{"l": "Continúa desaparecido", "h": 15, "m": 2, "t": 17}, {"l": "Apareció vivo", "h": 2, "m": 1, "t": 3}, {"l": "Apareció muerto", "h": 1, "m": 1, "t": 2}], "tipo": [{"l": "Presuntamente forzada", "h": 15, "m": 3, "t": 18}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 0, "t": 0}, {"l": "Sin clasificar", "h": 3, "m": 1, "t": 4}]}, "La Virginia": {"nivel": "h", "total": 64, "activos": 55, "vivos": 4, "muertos": 3, "tH": 55, "tM": 7, "fuente": "SIRDEC 2026-05-19", "desc": "Puerto fluvial sobre el Río Cauca con 64 desaparecidos. El 78.1% corresponde a desaparición presuntamente forzada. Su condición de zona de tránsito e informalidad económica inciden directamente en los patrones de desaparición.", "estado": [{"l": "Continúa desaparecido", "h": 50, "m": 5, "t": 55}, {"l": "Apareció vivo", "h": 3, "m": 1, "t": 4}, {"l": "Apareció muerto", "h": 2, "m": 1, "t": 3}], "tipo": [{"l": "Presuntamente forzada", "h": 45, "m": 5, "t": 50}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 1, "m": 0, "t": 1}, {"l": "Sin clasificar", "h": 9, "m": 2, "t": 11}]}, "Marsella": {"nivel": "l", "total": 13, "activos": 13, "vivos": 0, "muertos": 0, "tH": 13, "tM": 0, "fuente": "SIRDEC 2026-05-19", "desc": "Municipio patrimonial con 13 casos, todos presuntamente forzados y todos activos. El 100% de los casos continúa sin resolverse, lo que evidencia una necesidad urgente de intervención institucional.", "estado": [{"l": "Continúa desaparecido", "h": 13, "m": 0, "t": 13}, {"l": "Apareció vivo", "h": 0, "m": 0, "t": 0}, {"l": "Apareció muerto", "h": 0, "m": 0, "t": 0}], "tipo": [{"l": "Presuntamente forzada", "h": 13, "m": 0, "t": 13}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 0, "t": 0}, {"l": "Sin clasificar", "h": 0, "m": 0, "t": 0}]}, "Belén de Umbría": {"nivel": "h", "total": 53, "activos": 48, "vivos": 1, "muertos": 3, "tH": 44, "tM": 8, "fuente": "SIRDEC 2026-05-19", "desc": "Registra 53 desaparecidos con el 86.8% de tipo presuntamente forzada. 48 casos continúan activos. Su ubicación en el norte del departamento y la presencia histórica de actores armados explican en parte esta dinámica.", "estado": [{"l": "Continúa desaparecido", "h": 41, "m": 7, "t": 48}, {"l": "Apareció vivo", "h": 1, "m": 0, "t": 1}, {"l": "Apareció muerto", "h": 2, "m": 1, "t": 3}], "tipo": [{"l": "Presuntamente forzada", "h": 38, "m": 8, "t": 46}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 0, "t": 0}, {"l": "Sin clasificar", "h": 6, "m": 0, "t": 6}]}, "Apía": {"nivel": "l", "total": 14, "activos": 13, "vivos": 0, "muertos": 1, "tH": 11, "tM": 3, "fuente": "SIRDEC 2026-05-19", "desc": "Municipio cafetero con 14 casos, de los cuales 13 continúan activos. El 85.7% corresponde a desaparición presuntamente forzada. Su baja densidad poblacional hace que el impacto per cápita sea especialmente significativo.", "estado": [{"l": "Continúa desaparecido", "h": 10, "m": 3, "t": 13}, {"l": "Apareció vivo", "h": 0, "m": 0, "t": 0}, {"l": "Apareció muerto", "h": 1, "m": 0, "t": 1}], "tipo": [{"l": "Presuntamente forzada", "h": 9, "m": 3, "t": 12}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 0, "t": 0}, {"l": "Sin clasificar", "h": 2, "m": 0, "t": 2}]}, "Santuario": {"nivel": "h", "total": 63, "activos": 56, "vivos": 0, "muertos": 7, "tH": 57, "tM": 6, "fuente": "SIRDEC 2026-05-19", "desc": "Registra 63 desaparecidos, cifra elevada para su tamaño poblacional. El 85.7% son de tipo presuntamente forzada. 56 casos continúan activos, con solo 7 casos con resultado conocido. Presenta una de las tasas per cápita más altas del departamento.", "estado": [{"l": "Continúa desaparecido", "h": 50, "m": 6, "t": 56}, {"l": "Apareció vivo", "h": 0, "m": 0, "t": 0}, {"l": "Apareció muerto", "h": 7, "m": 0, "t": 7}], "tipo": [{"l": "Presuntamente forzada", "h": 51, "m": 3, "t": 54}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 1, "t": 1}, {"l": "Sin clasificar", "h": 6, "m": 2, "t": 8}]}, "Guática": {"nivel": "m", "total": 36, "activos": 31, "vivos": 3, "muertos": 1, "tH": 29, "tM": 6, "fuente": "SIRDEC 2026-05-19", "desc": "Municipio del noroccidente con 36 desaparecidos, el 83.3% de tipo presuntamente forzada. Comparte dinámicas históricas con municipios vecinos afectados por el conflicto armado.", "estado": [{"l": "Continúa desaparecido", "h": 25, "m": 6, "t": 31}, {"l": "Apareció vivo", "h": 3, "m": 0, "t": 3}, {"l": "Apareció muerto", "h": 1, "m": 0, "t": 1}], "tipo": [{"l": "Presuntamente forzada", "h": 25, "m": 5, "t": 30}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 0, "t": 0}, {"l": "Sin clasificar", "h": 4, "m": 1, "t": 5}]}, "Quinchía": {"nivel": "h", "total": 91, "activos": 83, "vivos": 2, "muertos": 4, "tH": 76, "tM": 13, "fuente": "SIRDEC 2026-05-19", "desc": "91 casos registrados, con 83 personas aún desaparecidas. El 84.6% son de tipo presuntamente forzada. Históricamente afectado por disputas territoriales entre grupos armados ilegales desde los años noventa.", "estado": [{"l": "Continúa desaparecido", "h": 72, "m": 11, "t": 83}, {"l": "Apareció vivo", "h": 1, "m": 1, "t": 2}, {"l": "Apareció muerto", "h": 3, "m": 1, "t": 4}], "tipo": [{"l": "Presuntamente forzada", "h": 65, "m": 12, "t": 77}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 2, "m": 1, "t": 3}, {"l": "Sin clasificar", "h": 9, "m": 0, "t": 9}]}, "Pueblo Rico": {"nivel": "h", "total": 132, "activos": 104, "vivos": 1, "muertos": 6, "tH": 99, "tM": 12, "fuente": "SIRDEC 2026-05-19", "desc": "Municipio fronterizo con el Chocó que registra 132 desaparecidos —el segundo municipio con más casos del departamento—. El 72% son de tipo presuntamente forzada. Su lejanía y condición de corredor hacia el Pacífico inciden en la alta incidencia.", "estado": [{"l": "Continúa desaparecido", "h": 93, "m": 11, "t": 104}, {"l": "Apareció vivo", "h": 0, "m": 1, "t": 1}, {"l": "Apareció muerto", "h": 6, "m": 0, "t": 6}], "tipo": [{"l": "Presuntamente forzada", "h": 86, "m": 9, "t": 95}, {"l": "Pres. secuestro", "h": 1, "m": 0, "t": 1}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 3, "m": 0, "t": 3}, {"l": "Sin clasificar", "h": 9, "m": 3, "t": 12}]}, "Mistrató": {"nivel": "h", "total": 89, "activos": 77, "vivos": 0, "muertos": 9, "tH": 72, "tM": 14, "fuente": "SIRDEC 2026-05-19", "desc": "89 desaparecidos con 77 casos aún activos. El 84.3% de tipo presuntamente forzada. Con importante presencia de población indígena Emberá Chamí, la desaparición ha sido expresión de la violencia territorial contra comunidades étnicas.", "estado": [{"l": "Continúa desaparecido", "h": 66, "m": 11, "t": 77}, {"l": "Apareció vivo", "h": 0, "m": 0, "t": 0}, {"l": "Apareció muerto", "h": 6, "m": 3, "t": 9}], "tipo": [{"l": "Presuntamente forzada", "h": 63, "m": 12, "t": 75}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 3, "m": 1, "t": 4}, {"l": "Sin clasificar", "h": 6, "m": 1, "t": 7}]}, "Balboa": {"nivel": "l", "total": 7, "activos": 7, "vivos": 0, "muertos": 0, "tH": 6, "tM": 1, "fuente": "SIRDEC 2026-05-19", "desc": "El municipio con menor número de casos del departamento (7 registrados), pero con el 100% aún activos. El 85.7% son de tipo presuntamente forzada. La lejanía geográfica puede influir en el subregistro.", "estado": [{"l": "Continúa desaparecido", "h": 6, "m": 1, "t": 7}, {"l": "Apareció vivo", "h": 0, "m": 0, "t": 0}, {"l": "Apareció muerto", "h": 0, "m": 0, "t": 0}], "tipo": [{"l": "Presuntamente forzada", "h": 5, "m": 1, "t": 6}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 0, "t": 0}, {"l": "Sin clasificar", "h": 1, "m": 0, "t": 1}]}, "La Celia": {"nivel": "l", "total": 14, "activos": 12, "vivos": 0, "muertos": 2, "tH": 11, "tM": 3, "fuente": "SIRDEC 2026-05-19", "desc": "14 casos registrados, de los cuales 12 continúan activos. El 92.8% corresponde a desaparición presuntamente forzada, la segunda proporción más alta del departamento.", "estado": [{"l": "Continúa desaparecido", "h": 9, "m": 3, "t": 12}, {"l": "Apareció vivo", "h": 0, "m": 0, "t": 0}, {"l": "Apareció muerto", "h": 2, "m": 0, "t": 2}], "tipo": [{"l": "Presuntamente forzada", "h": 11, "m": 2, "t": 13}, {"l": "Pres. secuestro", "h": 0, "m": 0, "t": 0}, {"l": "Pres. trata de personas", "h": 0, "m": 0, "t": 0}, {"l": "Desastre natural", "h": 0, "m": 0, "t": 0}, {"l": "Pres. reclutamiento ilícito", "h": 0, "m": 0, "t": 0}, {"l": "Sin clasificar", "h": 0, "m": 1, "t": 1}]}};
+const PINS = {
+  "Mistrató": {pos:[41.9,15.7], label:[-52,14]},
+  "Quinchía": {pos:[64.5,25.7], label:[12,10]},
+  "Guática": {pos:[52.4,27.1], label:[-44,13]},
+  "Pueblo Rico": {pos:[29.6,28.8], label:[-58,12]},
+  "Belén de Umbría": {pos:[54.4,39.4], label:[12,10]},
+  "Apía": {pos:[43.1,43.5], label:[-42,13]},
+  "Santuario": {pos:[36.1,49.8], label:[-72,10]},
+  "La Celia": {pos:[36.9,56.7], label:[12,-7]},
+  "Balboa": {pos:[40.5,63.6], label:[-56,12]},
+  "La Virginia": {pos:[47.8,69.1], label:[-58,13]},
+  "Marsella": {pos:[56.2,57.4], label:[10,-16]},
+  "Pereira": {pos:[54.2,78.2], label:[-56,14]},
+  "Dosquebradas": {pos:[65.4,73.9], label:[-46,13]},
+  "Santa Rosa de Cabal": {pos:[79.2,76.7], label:[14,-7]}
+};
+
+let selMuni = null;
+let visited = new Set();
+function updatePbar(){ document.getElementById('pbar').style.width = Math.min(100,(visited.size/5)*100)+'%'; }
+
+// ── AJUSTAR MAPA AL CONTENEDOR ──
+function fitMap(){
+  const container = document.getElementById('map-img-container');
+  const mapRel    = document.getElementById('map-rel');
+  const img       = document.getElementById('map-bg');
+  const IMG_W = 1153, IMG_H = 1364;
+  const cW = container.clientWidth, cH = container.clientHeight;
+  const scale = Math.min(cW / IMG_W, cH / IMG_H) * 0.95;
+  const w = IMG_W * scale, h = IMG_H * scale;
+  mapRel.style.width  = w + 'px';
+  mapRel.style.height = h + 'px';
+  img.style.width  = w + 'px';
+  img.style.height = h + 'px';
+}
+
+// ── RENDER PINS ──
+function renderPins(){
+  fitMap();
+  const layer = document.getElementById('pins-layer');
+  layer.innerHTML = '';
+  const sizeMap = {h:32, m:26, l:20};
+
+  Object.entries(PINS).forEach(([muni,cfg]) => {
+    const d = D[muni]; if(!d) return;
+    const [lp,tp] = cfg.pos;
+    const [labelX,labelY] = cfg.label || [-18,14];
+    const sz = sizeMap[d.nivel];
+    const div = document.createElement('div');
+    div.className = 'pin pin-'+d.nivel;
+    div.id = 'pin-'+muni.replace(/ /g,'_');
+    div.style.left = lp+'%';
+    div.style.top  = tp+'%';
+    div.style.setProperty('--label-x', labelX+'px');
+    div.style.setProperty('--label-y', labelY+'px');
+    const stemLen = Math.max(0, Math.hypot(labelX,labelY) - (sz * .45));
+    div.style.setProperty('--stem-len', stemLen+'px');
+    div.style.setProperty('--stem-rot', Math.atan2(labelY,labelX)+'rad');
+    const label = muni === 'Santa Rosa de Cabal' ? 'Sta. Rosa' :
+                  muni === 'Belén de Umbría'      ? 'Belén U.'  :
+                  muni === 'Dosquebradas'         ? 'Dosq.'     :
+                  muni === 'Pueblo Rico'          ? 'P. Rico'   :
+                  muni === 'La Virginia'          ? 'La Virg.'  : muni;
+    div.innerHTML = `
+      <div class="pin-dot" style="width:${sz}px;height:${sz}px;">
+        <span>${d.total}</span>
+      </div>
+      <div class="pin-name">${label}</div>`;
+    div.addEventListener('click', e => { e.stopPropagation(); openPopup(muni, e); });
+    div.addEventListener('mouseenter', () => {
+      document.getElementById('map-info').textContent = muni+' — '+d.total+' casos (SIRDEC)';
+    });
+    div.addEventListener('mouseleave', () => {
+      if(!selMuni) document.getElementById('map-info').textContent = 'Haga clic sobre un pin para explorar el municipio';
+    });
+    layer.appendChild(div);
+  });
+}
+
+// ── POPUP ──
+function openPopup(muni){
+  selMuni = muni;
+  const d = D[muni]; if(!d) return;
+
+  document.querySelectorAll('.pin').forEach(p => {
+    const isSel = p.id === 'pin-'+muni.replace(/ /g,'_');
+    p.classList.toggle('sel',   isSel);
+    p.classList.toggle('faded', !isSel);
+  });
+
+  const popup = document.getElementById('popup');
+  const lbl = d.nivel==='h'?'Alto':d.nivel==='m'?'Medio':'Bajo';
+  document.getElementById('pop-name').textContent = muni;
+  document.getElementById('pop-sub').textContent  = d.tH+'H · '+d.tM+'M · '+d.fuente;
+  const badge = document.getElementById('pop-badge');
+  badge.textContent = 'Riesgo '+lbl;
+  badge.className   = 'pbadge pb-'+d.nivel;
+  document.getElementById('pop-body').innerHTML = buildPopup(muni, d);
+  document.getElementById('pop-body').scrollTop = 0;
+  popup.classList.add('on');
+  document.getElementById('map-info').textContent = muni+' — '+d.total+' casos (SIRDEC)';
+  visited.add('muni-'+muni); updatePbar();
+}
+
+function closePopup(){
+  document.getElementById('popup').classList.remove('on');
+  document.querySelectorAll('.pin').forEach(p => p.classList.remove('sel','faded'));
+  selMuni = null;
+  document.getElementById('map-info').textContent = 'Haga clic sobre un pin para explorar el municipio';
+}
+
+function buildPopup(muni, d){
+  const tblE = `<div class="st-wrap"><table class="st">
+    <thead><tr><th style="text-align:left">Estado</th><th>H</th><th>M</th><th>Total</th></tr></thead>
+    <tbody>
+      ${d.estado.map(r=>`<tr><td>${r.l}</td><td class="num nc">${r.h}</td><td class="num nm">${r.m}</td><td class="num ng">${r.t}</td></tr>`).join('')}
+      <tr class="tot"><td>Total</td><td class="num nc">${d.tH}</td><td class="num nm">${d.tM}</td><td class="num ng">${d.total}</td></tr>
+    </tbody></table></div>`;
+
+  const tblT = `<div class="st-wrap"><table class="st">
+    <thead><tr><th style="text-align:left">Tipo</th><th>H</th><th>M</th><th>Total</th></tr></thead>
+    <tbody>
+      ${d.tipo.map(r=>`<tr><td>${r.l}</td><td class="num nc">${r.h}</td><td class="num nm">${r.m}</td><td class="num ${r.l.includes('forzada')?'nr':'ng'}">${r.t}</td></tr>`).join('')}
+    </tbody></table></div>
+  <div class="src">Fuente: ${d.fuente}</div>`;
+
+  return `
+  <div class="pop-kpis">
+    <div class="pk a"><div class="pk-n">${d.total}</div><div class="pk-l">Total</div></div>
+    <div class="pk b"><div class="pk-n">${d.activos}</div><div class="pk-l">Aún desaparecidos</div></div>
+    <div class="pk c"><div class="pk-n">${d.vivos}</div><div class="pk-l">Aparecieron vivos</div></div>
+    <div class="pk d"><div class="pk-n">${d.muertos}</div><div class="pk-l">Aparecieron muertos</div></div>
+  </div>
+  <div class="ps"><div class="ps-t">Descripción territorial</div><p>${d.desc}</p></div>
+  <div class="ps"><div class="ps-t">Estado de la desaparición — SIRDEC</div>${tblE}</div>
+  <div class="ps"><div class="ps-t">Tipo de desaparición</div>${tblT}</div>
+  <div class="ebox"><strong>Fuente oficial:</strong> SIRDEC — Medicina Legal, mayo 2026.</div>`;
+}
+
+// ── FILTROS ──
+document.getElementById('f-muni').addEventListener('change', function(){
+  const v = this.value;
+  if(v){
+    const pin = document.getElementById('pin-'+v.replace(/ /g,'_'));
+    if(pin){ const b = pin.getBoundingClientRect(); openPopup(v,{clientX:b.left+15,clientY:b.top+15}); }
+  } else closePopup();
+});
+document.getElementById('f-nivel').addEventListener('change', function(){
+  const v = this.value;
+  document.querySelectorAll('.pin').forEach(p => {
+    const m = p.id.replace('pin-','').replace(/_/g,' ');
+    const d = D[m];
+    p.classList.toggle('faded', !!(v && d && d.nivel !== v));
+  });
+});
+
+// ── NAVEGACIÓN ──
+document.querySelectorAll('.ntab').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.ntab').forEach(b => b.classList.remove('on'));
+    btn.classList.add('on');
+    const s = btn.dataset.sec;
+    document.getElementById('sec-map').style.display = s==='map'?'flex':'none';
+    ['stats','entities','report'].forEach(x => document.getElementById('sec-'+x).classList.toggle('on',x===s));
+    if(s!=='map') closePopup();
+    visited.add(s); updatePbar();
+  });
+});
+function goToMap(){
+  document.querySelectorAll('.ntab').forEach(b=>b.classList.remove('on'));
+  document.querySelector('[data-sec="map"]').classList.add('on');
+  document.getElementById('sec-map').style.display='flex';
+  ['stats','entities','report'].forEach(x=>document.getElementById('sec-'+x).classList.remove('on'));
+}
+
+// ── GRÁFICOS ──
+function buildCharts(){
+  const sorted = Object.entries(D).sort((a,b)=>b[1].total-a[1].total);
+  const maxC = sorted[0][1].total;
+  const cc = {h:'var(--red)',m:'var(--amber)',l:'var(--green)'};
+  document.getElementById('ch-munis').innerHTML = sorted.map(([m,d])=>`
+    <div class="brow">
+      <div class="blbl" style="width:145px;font-size:.64rem;">${m}</div>
+      <div class="btrk"><div class="bfill" style="width:${(d.total/maxC*100).toFixed(0)}%;background:${cc[d.nivel]};">
+        <span>${d.total}</span></div></div></div>`).join('');
+
+  const estados={'Continúa desaparecido':0,'Apareció vivo':0,'Apareció muerto':0};
+  Object.values(D).forEach(d=>d.estado.forEach(e=>{estados[e.l]=(estados[e.l]||0)+e.t;}));
+  const eArr=Object.entries(estados).sort((a,b)=>b[1]-a[1]);
+  const maxE=eArr[0][1];
+  const ec={'Continúa desaparecido':'var(--red)','Apareció vivo':'var(--green)','Apareció muerto':'var(--amber)'};
+  document.getElementById('ch-estado').innerHTML = eArr.map(([l,v])=>`
+    <div class="brow">
+      <div class="blbl" style="width:178px;font-size:.64rem;">${l}</div>
+      <div class="btrk"><div class="bfill" style="width:${(v/maxE*100).toFixed(0)}%;background:${ec[l]||'var(--teal)'};">
+        <span>${v} (${(v/982*100).toFixed(1)}%)</span></div></div></div>`).join('');
+
+  const tipos={};
+  Object.values(D).forEach(d=>d.tipo.forEach(t=>{tipos[t.l]=(tipos[t.l]||0)+t.t;}));
+  const tArr=Object.entries(tipos).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]);
+  const maxT=tArr[0][1];
+  const tc={'Presuntamente forzada':'var(--red)','Sin clasificar':'var(--t2)','Pres. reclutamiento ilícito':'var(--amber)'};
+  document.getElementById('ch-tipos').innerHTML = tArr.map(([l,v])=>`
+    <div class="brow">
+      <div class="blbl" style="width:205px;font-size:.64rem;">${l}</div>
+      <div class="btrk"><div class="bfill" style="width:${(v/maxT*100).toFixed(0)}%;background:${tc[l]||'var(--teal)'};">
+        <span>${v} (${(v/982*100).toFixed(1)}%)</span></div></div></div>`).join('');
+}
+
+// ── INICIO ──
+document.getElementById('btn-start').addEventListener('click',()=>{
+  document.getElementById('intro').classList.add('out');
+  setTimeout(()=>{
+    document.getElementById('intro').style.display='none';
+    document.getElementById('app').classList.add('on');
+    document.getElementById('sec-map').style.display='flex';
+    renderPins();
+    buildCharts();
+    visited.add('map'); updatePbar();
+  },900);
+});
+
+document.getElementById('map-img-container').addEventListener('click',()=>closePopup());
+document.getElementById('popup').addEventListener('click',e=>e.stopPropagation());
+window.addEventListener('resize',()=>{ if(document.getElementById('app').classList.contains('on')) renderPins(); });
+</script>
+</body>
+</html>
